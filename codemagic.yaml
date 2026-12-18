@@ -1,0 +1,17 @@
+workflows:
+  exodus-android-apk:
+    name: EXODUS Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Prepare Flutter Android project and build APK
+        script: |
+          unzip -o EXODUS_Worship_Team_Flutter_Starter.zip -d source
+          cd source/exodus_worship_team
+          flutter create --platforms=android .
+          flutter pub get
+          flutter build apk --debug
+    artifacts:
+      - source/exodus_worship_team/build/app/outputs/flutter-apk/*.apk
